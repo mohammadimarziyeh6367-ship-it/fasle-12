@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8b70d6">
+<title>📚🤖ماجراجویی ریاضی </title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="celebrate"></div>
+
+<div class="app">
+
+<header class="top">
+<div class="brand">🌈 ماجراجویی ریاضی</div>
+<div class="progress">
+<span class="dot on"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+</div>
+</header>
+
+<!-- صفحه شروع -->
+<section class="screen active" id="welcome">
+
+<div class="welcome">
+<div class="mascot">🦋 🐝 🌼</div>
+
+<h1>سلام قهرمان کوچک!</h1>
+
+<p>برای شروع بازی، نامت را بنویس. سه چالش رنگارنگ منتظر تو هستند!</p>
+
+<div class="namebox">
+<input id="studentName" maxlength="24" placeholder="نام دانش‌آموز را بنویس">
+<button class="primary" onclick="startGame()">شروع بازی 🚀</button>
+</div>
+
+<div class="legend">
+با پاسخ‌های درست، صدای تشویق و فشفشه می‌گیری! 🎉
+</div>
+</div>
+
+<div class="footer">
+<img src="signature.jpg" alt="امضای مرضیه محمدی">
+<div class="credit">
+AI based educational content creator:
+<br>
+<span class="signature">ENG Marziyeh Mohammadi</span>
+</div>
+</div>
+
+</section>
+
+<!-- مرحله اول -->
+<section class="screen" id="stage1">
+
+<div class="studentline" id="name1"></div>
+
+<h2>⭐ مرحلهٔ اول: پروانهٔ قرینه</h2>
+
+<div class="instruction">
+شکل را طوری کامل کن که دو نیمهٔ آن مثل هم باشند.
+</div>
+
+<div class="sym-wrap">
+<div class="half left" id="leftHalf"></div>
+<div class="half" id="rightHalf"></div>
+</div>
+
+<div class="legend">
+خانه‌های رنگی سمت راست را مانند نیمهٔ چپ کامل کن.
+روی هر خانه بزن تا رنگ شود.
+</div>
+
+<div class="controls">
+<button class="secondary" onclick="resetSym()">پاک‌کن 🧽</button>
+<button class="primary" onclick="checkSym()">بررسی پاسخ ✨</button>
+</div>
+
+<div class="result" id="res1"></div>
+
+<div class="controls">
+<button class="primary" onclick="goStage(2)">
+رفتن به مرحلهٔ بعدی ➜
+</button>
+</div>
+
+<div class="footer">
+<img src="signature.jpg" alt="امضای مرضیه محمدی">
+<div class="credit">
+AI based educational content creator:
+<br>
+<span class="signature">ENG Marziyeh Mohammadi</span>
+</div>
+</div>
+
+</section>
+
+<!-- مرحله دوم -->
+<section class="screen" id="stage2">
+
+<div class="studentline" id="name2"></div>
+
+<h2>🪜 مرحلهٔ دوم: نردبان و آجرها</h2>
+
+<div class="instruction">
+اندازهٔ هر نردبان، برابر با چند آجر است؟
+تعداد آجرها را بشمار و بنویس.
+</div>
+
+<div class="ladders" id="ladderArea"></div>
+
+<div class="controls">
+<button class="primary" onclick="checkLadders()">
+بررسی پاسخ‌ها 🌟
+</button>
+
+<button class="secondary" onclick="clearLadders()">
+پاک کردن
+</button>
+</div>
+
+<div class="result" id="res2"></div>
+
+<div class="controls">
+<button class="soft" onclick="goStage(1)">
+➜ مرحلهٔ قبل
+</button>
+
+<button class="primary" onclick="goStage(3)">
+مرحلهٔ بعدی ➜
+</button>
+</div>
+
+<div class="footer">
+<img src="signature.jpg" alt="امضای مرضیه محمدی">
+<div class="credit">
+AI based educational content creator:
+<br>
+<span class="signature">ENG Marziyeh Mohammadi</span>
+</div>
+</div>
+
+</section>
+
+<!-- مرحله سوم -->
+<section class="screen" id="stage3">
+
+<div class="studentline" id="name3"></div>
+
+<h2>🐠 مرحلهٔ سوم: ماهی‌های شکل‌باز</h2>
+
+<div class="instruction">
+عدد هر ماهی را در شکل مربوط به خودش بنویس.
+</div>
+
+<div class="fishgrid" id="fishArea"></div>
+
+<div class="controls">
+<button class="primary" onclick="checkFish()">
+بررسی پاسخ‌ها 🎊
+</button>
+
+<button class="secondary" onclick="clearFish()">
+پاک کردن
+</button>
+</div>
+
+<div class="result" id="res3"></div>
+
+<div class="controls">
+<button class="soft" onclick="goStage(2)">
+➜ مرحلهٔ قبل
+</button>
+
+<button class="primary" onclick="finishGame()">
+پایان بازی 🏆
+</button>
+</div>
+
+<div class="footer">
+<img src="signature.jpg" alt="امضای مرضیه محمدی">
+<div class="credit">
+AI based educational content creator:
+<br>
+<span class="signature">ENG Marziyeh Mohammadi</span>
+</div>
+</div>
+
+</section>
+
+<!-- پایان بازی -->
+<section class="screen" id="finish">
+
+<div class="welcome">
+<div class="mascot">🏆🎉🌟</div>
+
+<h1 id="finishTitle">آفرین قهرمان!</h1>
+
+<p>هر سه مرحله را پشت سر گذاشتی. به خودت افتخار کن!</p>
+
+<button class="primary" onclick="location.reload()">
+بازی دوباره 🔄
+</button>
+</div>
+
+<div class="footer">
+<img src="signature.jpg" alt="امضای مرضیه محمدی">
+<div class="credit">
+AI based educational content creator:
+<br>
+<span class="signature">ENG Marziyeh Mohammadi</span>
+</div>
+</div>
+
+</section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
