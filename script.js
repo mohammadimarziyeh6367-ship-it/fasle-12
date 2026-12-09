@@ -254,34 +254,35 @@ const fishShapes = [
 function persianNumber(n) {
   return String(n).replace(/[0-9]/g,d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 }
-
-
-function makeFish(areaId,startNumber,answerOffset) {
+function makeFish(areaId, startNumber, answerOffset, count = 9) {
   const area = document.getElementById(areaId);
   area.innerHTML = '';
 
-  fishShapes.forEach((shape,i) => {
-    const shown = startNumber+i;
-    const fish = ['🐟','🐠','🐡'][i%3];
+  for (let i = 0; i < count; i++) {
+    const shape = fishShapes[i % fishShapes.length];
+    const shown = startNumber + i;
+    const fish = ['🐟','🐠','🐡'][i % 3];
 
     const c = document.createElement('div');
     c.className = 'fishcard';
 
     const symbol =
-      shape==='triangle' ? '△' :
-      shape==='moon' ? '☾' :
-      shape==='star' ? '★' :
-      shape==='diamond' ? '◇' : '';
+      shape === 'triangle' ? '△' :
+      shape === 'moon' ? '☾' :
+      shape === 'star' ? '★' :
+      shape === 'diamond' ? '◇' : '';
 
     c.innerHTML =
-      '<span class="fish">'+fish+'</span>' +
-      '<span class="fishnum">'+persianNumber(shown)+'</span>' +
-      '<span class="shape '+shape+'">'+symbol+'</span>' +
-      '<input inputmode="numeric" maxlength="1" aria-label="پاسخ عددی" data-answer="'+(shown+answerOffset)+'" placeholder="؟">';
+      '<span class="fish">' + fish + '</span>' +
+      '<span class="fishnum">' + persianNumber(shown) + '</span>' +
+      '<span class="shape ' + shape + '">' + symbol + '</span>' +
+      '<input inputmode="numeric" maxlength="2" aria-label="پاسخ عددی" data-answer="' + (shown + answerOffset) + '" placeholder="؟">';
 
     area.appendChild(c);
-  });
+  }
 }
+
+
 
 
 function clearFish(areaId,resultId) {
@@ -296,7 +297,7 @@ function clearFish(areaId,resultId) {
 function checkFishTask(areaId,resultId,kind) {
   const ins = [...document.querySelectorAll('#'+areaId+' input')];
 
-  const ok = ins.length===9 &&
+  const ok = ins.length > 0 &&
     ins.every(i => latinDigits(i.value.trim()) === i.dataset.answer);
 
   if (ok) {
@@ -361,6 +362,6 @@ initSym();
 
 makeLadders();
 
-makeFish('fishArea',1,-1);
+makeFish('fishArea',1,-1,9);
 
-makeFish('fishArea4',0,1);
+makeFish('fishArea4',0,1,9);
