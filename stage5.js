@@ -46,40 +46,29 @@ function segmentKey(a, b) {
 }
 
 /* مسیرهای ثابت کتاب و ادامه الگوها */
-
 function prepareLinePatterns() {
 
-  // ادامه الگوی سبز با تکرار همان مسیر
+  // الگوی سبز
   const greenBase = [
     [0,1],[1,1],[1,2],[2,2],
     [2,3],[3,3],[3,2],[4,2],
     [4,1]
   ];
-// الگوی سبز؛ بدون نقطه‌های تکراری
-const greenBase = [
-  [0,1],[1,1],[1,2],[2,2],
-  [2,3],[3,3],[3,2],[4,2],
-  [4,1]
-];
 
-const greenFull = [];
+  const greenFull = [];
 
-for (let shift = 0; shift <= 8; shift += 4) {
-  greenBase.forEach(([x,y], index) => {
-    // نقطهٔ اتصال تکراری حذف شود
-    if (shift > 0 && index === 0) return;
+  for (let shift = 0; shift <= 8; shift += 4) {
+    greenBase.forEach(([x,y], index) => {
+      if (shift > 0 && index === 0) return;
+      greenFull.push([x + shift, y]);
+    });
+  }
 
-    greenFull.push([x + shift, y]);
-  });
-}
+  lineTasks.green.full = makeSegments(greenFull);
+  lineTasks.green.given = makeSegments(greenFull.slice(0, 9));
 
-lineTasks.green.full = makeSegments(greenFull);
-lineTasks.green.given = makeSegments(greenFull.slice(0, 9));
-  
-    ...greenFull.slice(0, 9)
-  ]);
 
-  // الگوی قرمز: شکل Z
+  // الگوی قرمز ـ بدون تغییر
   const redFull = [];
 
   for (let x = 0; x <= 12; x += 2) {
@@ -93,7 +82,8 @@ lineTasks.green.given = makeSegments(greenFull.slice(0, 9));
   lineTasks.red.full = redFull;
   lineTasks.red.given = redFull.slice(0,9);
 
-  // الگوی آبی: پیکان
+
+  // الگوی آبی ـ بدون تغییر
   const blueFull = [];
 
   for (let x = 1; x <= 11; x += 2) {
@@ -108,15 +98,14 @@ lineTasks.green.given = makeSegments(greenFull.slice(0, 9));
   lineTasks.blue.full = blueFull;
   lineTasks.blue.given = blueFull.slice(0,12);
 
+
+  // آماده‌سازی هر سه الگو
   ["green","red","blue"].forEach(name => {
     const task = lineTasks[name];
 
     task.required = task.full.filter(segment => {
       const key = segmentKey(...segment);
-
-      return !task.given.some(old =>
-        segmentKey(...old) === key
-      );
+      return !task.given.some(old => segmentKey(...old) === key);
     });
 
     task.drawn = [];
