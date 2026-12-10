@@ -687,3 +687,24 @@ h2 {
     font-size: 16px;
   }
 }
+/* جدول پیوسته مرحله پنجم */
+
+.drawing-board {
+  padding: 0;
+  border: 2px solid #df7c43;
+  border-radius: 0;
+  overflow: hidden;
+  background: white;
+}
+
+.drawing-board svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 13 / 8;
+}
+
+.grid-line {
+  stroke: #9fcbdc;
+  stroke-width: 0.035;
+  shape-rendering: geometricPrecision;
+}
