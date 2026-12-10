@@ -191,7 +191,93 @@
   <div>مدرسه‌ی دخترانه‌ی شریعتی</div>
 </div>
 </section>
+<!-- مرحله پنجم -->
+<section class="screen" id="stage5">
 
+  <div class="studentline">
+    🌟 مرحلهٔ پنجم: الگوهای خطی را ادامه بده
+  </div>
+
+  <h2>✏️ الگوهای خطی</h2>
+
+  <div class="instruction">
+    عزیزم، هر الگو را با دقت نگاه کن و آن را ادامه بده.
+  </div>
+
+  <!-- الگوی سبز -->
+  <div class="line-pattern-card">
+    <h3>🟢 الگوی سبز</h3>
+    <p>مسیر سبز را ادامه بده.</p>
+
+    <div class="drawing-board">
+      <svg id="greenBoard" viewBox="0 0 13 8"
+           preserveAspectRatio="none"></svg>
+    </div>
+
+    <button class="eraser-button" onclick="toggleEraser('green')">
+      🧽 پاک‌کن
+    </button>
+
+    <button class="primary" onclick="checkLinePattern('green')">
+      بررسی الگوی سبز
+    </button>
+
+    <div class="line-result" id="greenResult"></div>
+  </div>
+
+  <!-- الگوی قرمز -->
+  <div class="line-pattern-card">
+    <h3>🔴 الگوی قرمز</h3>
+    <p>شکل‌های Z را ادامه بده.</p>
+
+    <div class="drawing-board">
+      <svg id="redBoard" viewBox="0 0 13 8"
+           preserveAspectRatio="none"></svg>
+    </div>
+
+    <button class="eraser-button" onclick="toggleEraser('red')">
+      🧽 پاک‌کن
+    </button>
+
+    <button class="primary" onclick="checkLinePattern('red')">
+      بررسی الگوی قرمز
+    </button>
+
+    <div class="line-result" id="redResult"></div>
+  </div>
+
+  <!-- الگوی آبی -->
+  <div class="line-pattern-card">
+    <h3>🔵 الگوی آبی</h3>
+    <p>پیکان‌های آبی را ادامه بده.</p>
+
+    <div class="drawing-board">
+      <svg id="blueBoard" viewBox="0 0 13 8"
+           preserveAspectRatio="none"></svg>
+    </div>
+
+    <button class="eraser-button" onclick="toggleEraser('blue')">
+      🧽 پاک‌کن
+    </button>
+
+    <button class="primary" onclick="checkLinePattern('blue')">
+      بررسی الگوی آبی
+    </button>
+
+    <div class="line-result" id="blueResult"></div>
+  </div>
+
+  <div class="controls">
+    <button class="soft" onclick="goStage(4)">
+      ➜ مرحلهٔ قبل
+    </button>
+
+    <button class="primary" onclick="finishGame()">
+      پایان بازی 🏆
+    </button>
+  </div>
+
+</section>
 
 <!-- پایان بازی -->
 <section class="screen" id="finish">
