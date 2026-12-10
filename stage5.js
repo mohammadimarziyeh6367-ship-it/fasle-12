@@ -55,20 +55,27 @@ function prepareLinePatterns() {
     [2,3],[3,3],[3,2],[4,2],
     [4,1]
   ];
+// الگوی سبز؛ بدون نقطه‌های تکراری
+const greenBase = [
+  [0,1],[1,1],[1,2],[2,2],
+  [2,3],[3,3],[3,2],[4,2],
+  [4,1]
+];
 
-  const greenFull = [];
+const greenFull = [];
 
-  for (let shift = 0; shift <= 8; shift += 4) {
-    greenBase.forEach(([x,y]) => {
-      const point = [x + shift, y];
-      if (point[0] <= 13) {
-        greenFull.push(point);
-      }
-    });
-  }
+for (let shift = 0; shift <= 8; shift += 4) {
+  greenBase.forEach(([x,y], index) => {
+    // نقطهٔ اتصال تکراری حذف شود
+    if (shift > 0 && index === 0) return;
 
-  lineTasks.green.full = makeSegments(greenFull);
-  lineTasks.green.given = makeSegments([
+    greenFull.push([x + shift, y]);
+  });
+}
+
+lineTasks.green.full = makeSegments(greenFull);
+lineTasks.green.given = makeSegments(greenFull.slice(0, 9));
+  
     ...greenFull.slice(0, 9)
   ]);
 
