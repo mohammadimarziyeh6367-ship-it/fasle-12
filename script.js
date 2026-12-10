@@ -4,7 +4,7 @@ function startGame() {
   const v = document.getElementById('studentName').value.trim();
 
   if (!v) {
-    alert('لطفاً نام دانش‌آموز را بنویس.');
+    alert('😍لطفاً نام زیبایت  را بنویس.');
     return;
   }
 
@@ -175,33 +175,56 @@ function checkSym() {
 
 
 /* مرحله دوم: نردبان و آجرها */
-
 function makeLadders() {
-  let counts = [7,5,8,9];
-  let colors = ['#9067c6','#4a9bd2','#62b67d','#e79b46'];
+  const counts = [7, 5, 8, 9];
+  const colors = ['#9067c6', '#4a9bd2', '#62b67d', '#e79b46'];
 
-  let area = document.getElementById('ladderArea');
+  const area = document.getElementById('ladderArea');
   area.innerHTML = '';
 
-  counts.forEach((n,i) => {
-    let card = document.createElement('div');
+  counts.forEach((n, i) => {
+    const card = document.createElement('div');
     card.className = 'ladder-card';
 
-    card.innerHTML =
-      '<div class="ladder-title">نردبان '+(i+1)+'</div>' +
-      '<div class="ladder-art">' +
-      '<div class="ladder" style="border-color:'+colors[i]+'">' +
-      Array.from({length:n},() => '<div class="rung"></div>').join('') +
-      '</div>' +
-      '<div class="bricks">' +
-      Array.from({length:n},() => '<div class="brick"></div>').join('') +
-      '</div></div>' +
-      '<input class="answer" inputmode="numeric" maxlength="2" aria-label="تعداد آجرها" placeholder="؟" data-answer="'+n+'">' +
-      '<div class="legend">تعداد آجرها</div>';
+    card.innerHTML = `
+      <div class="ladder-title">نردبان ${i + 1}</div>
+
+      <div class="ladder-art">
+        <div class="ladder" style="border-color:${colors[i]}">
+          ${Array.from({ length: n }, () => '<div class="rung"></div>').join('')}
+        </div>
+
+        <div class="bricks">
+          ${Array.from({ length: n }, () => '<div class="brick"></div>').join('')}
+        </div>
+      </div>
+
+      <input
+        class="answer"
+        inputmode="numeric"
+        maxlength="2"
+        aria-label="تعداد آجرها"
+        placeholder="؟"
+        data-answer="${n}"
+      >
+
+      <div class="legend">تعداد آجرها</div>
+    `;
 
     area.appendChild(card);
+
+    const ladder = card.querySelector('.ladder');
+    const bricks = card.querySelector('.bricks');
+
+    // ارتفاع نردبان دقیقاً برابر با ارتفاع آجرها
+    const brickHeight = bricks.getBoundingClientRect().height;
+
+    ladder.style.height = brickHeight + 'px';
+    ladder.style.minHeight = '0';
+    ladder.style.maxHeight = 'none';
   });
 }
+
 
 
 function clearLadders() {
