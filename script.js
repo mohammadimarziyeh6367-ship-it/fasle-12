@@ -186,24 +186,36 @@ function makeLadders() {
     const card = document.createElement('div');
     card.className = 'ladder-card';
 
+    const brickHeight = 17;
+    const brickGap = 3;
+    const totalHeight = (n * brickHeight) + ((n - 1) * brickGap);
+
     card.innerHTML = `
       <div class="ladder-title">نردبان ${i + 1}</div>
 
       <div class="ladder-art">
-        <div class="ladder" style="border-color:${colors[i]}">
-          ${Array.from({ length: n }, () => '<div class="rung"></div>').join('')}
+
+        <div class="ladder"
+             style="height:${totalHeight}px; border-color:${colors[i]}">
+
+          ${Array.from({ length: n }, () =>
+            '<div class="rung"></div>'
+          ).join('')}
+
         </div>
 
         <div class="bricks">
-          ${Array.from({ length: n }, () => '<div class="brick"></div>').join('')}
+          ${Array.from({ length: n }, () =>
+            '<div class="brick"></div>'
+          ).join('')}
         </div>
+
       </div>
 
       <input
         class="answer"
         inputmode="numeric"
         maxlength="2"
-        aria-label="تعداد آجرها"
         placeholder="؟"
         data-answer="${n}"
       >
@@ -212,19 +224,8 @@ function makeLadders() {
     `;
 
     area.appendChild(card);
-
-    const ladder = card.querySelector('.ladder');
-    const bricks = card.querySelector('.bricks');
-
-    // ارتفاع نردبان دقیقاً برابر با ارتفاع آجرها
-    const brickHeight = bricks.getBoundingClientRect().height;
-
-    ladder.style.height = brickHeight + 'px';
-    ladder.style.minHeight = '0';
-    ladder.style.maxHeight = 'none';
   });
 }
-
 
 
 function clearLadders() {
