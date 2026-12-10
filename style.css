@@ -255,50 +255,67 @@ h2 {
   padding: 12px 8px;
   text-align: center;
 }
-
 .ladder-title {
   font-weight: bold;
   color: #557a9a;
   margin-bottom: 8px;
 }
 
+/* فضای نمایش نردبان و آجرها */
 .ladder-art {
   height: 210px;
   display: flex;
   justify-content: center;
-  align-items: end;
+  align-items: flex-end;
   gap: 12px;
 }
 
+/* بدنه نردبان */
 .ladder {
+  box-sizing: border-box;
   width: 62px;
-  height: 190px;
-  border-left: 7px solid #8d68c5;
-  border-right: 7px solid #8d68c5;
+  border-left: 7px solid;
+  border-right: 7px solid;
   border-radius: 7px;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
+  align-items: stretch;
+  flex-shrink: 0;
   padding: 0;
+  margin: 0;
 }
 
+/* پله‌های نردبان */
 .rung {
+  display: block;
+  width: 100%;
   height: 7px;
+  min-height: 7px;
+  flex: 0 0 7px;
+  box-sizing: border-box;
   background: #d99842;
   border: 1px solid #a96d28;
   border-radius: 4px;
 }
 
+/* ستون آجرها */
 .bricks {
   display: flex;
   flex-direction: column-reverse;
-  gap: 3px;
   justify-content: flex-start;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
 }
 
+/* شکل هر آجر */
 .brick {
   width: 34px;
   height: 17px;
+  min-height: 17px;
+  flex: 0 0 17px;
+  box-sizing: border-box;
   border-radius: 4px;
   background: #ff795e;
   border: 1px solid #d34f3e;
