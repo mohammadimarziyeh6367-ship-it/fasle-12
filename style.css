@@ -574,4 +574,116 @@ h2 {
   justify-content: space-evenly;
   flex-shrink: 0;
   margin: 0;
+}/* =================================
+   مرحله پنجم: الگوهای خطی
+================================= */
+
+.line-pattern-card {
+  background: #f8fbff;
+  border: 2px solid #dce8f5;
+  border-radius: 20px;
+  padding: 16px;
+  margin: 22px auto;
+  max-width: 900px;
+  text-align: center;
+}
+
+.line-pattern-card h3 {
+  font-size: 23px;
+  margin: 5px 0;
+  color: #526b91;
+}
+
+.line-pattern-card p {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.drawing-board {
+  width: 100%;
+  max-width: 850px;
+  margin: 15px auto;
+  overflow: hidden;
+  border: 3px solid #df7c43;
+  border-radius: 4px;
+  background: white;
+}
+
+.drawing-board svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 13 / 8;
+  touch-action: none;
+  user-select: none;
+}
+
+.grid-line {
+  stroke: #b9dce9;
+  stroke-width: 0.035;
+  fill: none;
+}
+
+.fixed-line {
+  fill: none;
+  stroke-width: 0.075;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.user-line {
+  fill: none;
+  stroke-width: 0.11;
+  stroke-linecap: round;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.line-pattern-card button {
+  min-height: 48px;
+  min-width: 115px;
+  margin: 6px;
+  font-size: 17px;
+}
+
+.eraser-button {
+  background: #fff0f5;
+  color: #a34472;
+  border: 2px solid #f1b8cf;
+  border-radius: 13px;
+  padding: 10px 18px;
+  font-weight: bold;
+}
+
+.eraser-button.active {
+  background: #e8dfff;
+  border-color: #8065c9;
+}
+
+.line-result {
+  display: none;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #287a5b;
+}
+
+.line-result.show {
+  display: block;
+}
+
+@media(max-width:600px) {
+  .line-pattern-card {
+    padding: 9px;
+  }
+
+  .line-pattern-card h3 {
+    font-size: 20px;
+  }
+
+  .line-pattern-card button {
+    min-height: 50px;
+    font-size: 16px;
+  }
 }
