@@ -49,24 +49,27 @@ function segmentKey(a, b) {
 function prepareLinePatterns() {
 
   // الگوی سبز
-  const greenBase = [
-    [0,1],[1,1],[1,2],[2,2],
-    [2,3],[3,3],[3,2],[4,2],
-    [4,1]
-  ];
+  // الگوی سبز
+const greenBase = [
+  [0,1],[1,1],[1,2],[2,2],
+  [2,3],[3,3],[3,2],[4,2],
+  [4,1]
+];
 
-  const greenFull = [];
+const greenFull = [];
 
-  for (let shift = 0; shift <= 8; shift += 4) {
-    greenBase.forEach(([x,y], index) => {
-      if (shift > 0 && index === 0) return;
-      greenFull.push([x + shift, y]);
-    });
-  }
+for (let shift = 0; shift <= 8; shift += 4) {
+  greenBase.forEach(([x,y], index) => {
+    if (shift > 0 && index === 0) return;
+    greenFull.push([x + shift, y]);
+  });
+}
 
-  lineTasks.green.full = makeSegments(greenFull);
-  lineTasks.green.given = makeSegments(greenFull.slice(0, 9));
+// اضافه کردن آخرین خط افقی تا انتهای جدول
+greenFull.push([13,1]);
 
+lineTasks.green.full = makeSegments(greenFull);
+lineTasks.green.given = makeSegments(greenFull.slice(0, 9));
 
   // الگوی قرمز ـ بدون تغییر
   const redFull = [];
